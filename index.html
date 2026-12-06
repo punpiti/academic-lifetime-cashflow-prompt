@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt วางแผนเงินตลอดชีวิตสำหรับอาจารย์</title>
+<meta name="description" content="Prompt ภาษาไทยให้ AI สร้างแบบจำลองกระแสเงินสดรายเดือนสำหรับอาจารย์มหาวิทยาลัยทุกระบบจ้างงาน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Sarabun:wght@400;500;700&display=swap">
+<style>
+:root { --bg:#f4f6f8; --surface:#fff; --ink:#16202b; --sub:#586372; --line:#dde2e8; --soft:#eef2f6; --accent:#1f6fd1; --ok:#1e7a3c;
+  --display:'IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif; --body:'Sarabun','Noto Sans Thai',system-ui,sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg:#11161c; --surface:#19212a; --ink:#e7edf3; --sub:#9ba7b4; --line:#2b3540; --soft:#212b36; --accent:#5aa0f0; --ok:#4cc06a; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.65; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-left)) 64px max(16px, env(safe-area-inset-right)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
+h1 { font-size: clamp(26px, 5vw, 38px); }
+h2 { font-size: 22px; margin-top: 28px; }
+p { margin: 0 0 12px; max-width: 70ch; }
+.lede { color: var(--sub); font-size: 18px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; counter-increment: s; }
+.steps li::before { content: counter(s); font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 22px; display: block; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 16px 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+button { font: inherit; font-family: var(--display); font-weight: 600; background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer; }
+button.ghost { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.status { font-size: 14px; color: var(--ok); min-height: 1.4em; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); border-radius: 10px; padding: 14px; margin: 0; max-height: 360px; overflow: auto; font-family: var(--body); font-size: 15px; line-height: 1.6; }
+.note { font-size: 15px; color: var(--sub); }
+a { color: var(--accent); }
+footer { margin-top: 36px; font-size: 14px; color: var(--sub); border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>ให้ AI ช่วยคำนวณว่าเงินของคุณจะพาไปได้ไกลแค่ไหน</h1>
+  <p class="lede">Prompt สำหรับอาจารย์และนักวิจัยมหาวิทยาลัยทุกระบบจ้างงาน AI จะถามข้อมูลทีละกลุ่ม สร้างตารางเงินรายเดือนจนถึงอายุ 95 ทดสอบความเสี่ยง แล้วสรุปเป็นข้อคิดด้วยตัวเลขของคุณเอง</p>
+
+  <ol class="steps">
+    <li>เปิด AI ที่รันโค้ดได้ เช่น ChatGPT โหมดวิเคราะห์ข้อมูล หรือ Claude</li>
+    <li>กดคัดลอก prompt ด้านล่าง แล้ววางในแชต</li>
+    <li>ตอบคำถามเป็นตัวเลขกลม ๆ หรือช่วงได้ ข้อไหนไม่รู้ให้ตอบว่าไม่รู้</li>
+  </ol>
+
+  <p class="note">อย่าใส่เลขบัญชี เลขบัตรประชาชน หรือชื่อจริงของคนในครอบครัว และตรวจนโยบายข้อมูลของบริการ AI ก่อนใส่ตัวเลขจริง ผลเป็นการประมาณการ ไม่ใช่คำแนะนำการลงทุน สิทธิบำนาญ ภาษี และประกันสังคมต้องยืนยันกับหน่วยงานของคุณ</p>
+
+  <section class="card" aria-labelledby="h-short">
+    <div class="bar"><h2 id="h-short" style="margin:0">ฉบับย่อ</h2><button type="button" data-copy="short">คัดลอกฉบับย่อ</button></div>
+    <p class="note">เริ่มใช้ได้ทันที เหมาะกับการลองครั้งแรก</p>
+    <div class="status" id="st-short" aria-live="polite"></div>
+    <pre id="txt-short">กำลังโหลด…</pre>
+  </section>
+
+  <section class="card" aria-labelledby="h-full">
+    <div class="bar"><h2 id="h-full" style="margin:0">ฉบับเต็ม</h2><button type="button" data-copy="full">คัดลอกฉบับเต็ม</button></div>
+    <p class="note">ถามครบทุกหมวด รวมรายจ่ายงานวิชาการ และทดสอบความเสี่ยงละเอียด ถ้าอยากกรอกข้อมูลครั้งเดียว ใช้<a href="https://github.com/punpiti/academic-lifetime-cashflow-prompt/blob/main/prompt/full.md#ภาคผนวก-แบบฟอร์มกรอกครั้งเดียว-ไม่บังคับ">แบบฟอร์มในภาคผนวก</a> แล้ววางต่อท้าย prompt</p>
+    <div class="status" id="st-full" aria-live="polite"></div>
+    <pre id="txt-full">กำลังโหลด…</pre>
+  </section>
+
+  <h2>รายงานที่จะได้</h2>
+  <p>ตัวเลขหลัก เช่น เงินพอใช้ถึงอายุเท่าไรและเงินสดต่ำสุดก่อนเกษียณ ตามด้วยข้อคิดจากแผนของคุณ ตารางความเสี่ยง ขอบเขตที่แผนรับได้ ข้อมูลที่ควรหาก่อน สิ่งที่ควรทำเรียงตามเวลา และการดูแลเงินกับสุขภาพในชีวิตประจำวัน ถ้าแผนยังไม่ผ่าน AI จะบอกว่าต้องปรับอะไรเท่าไร</p>
+
+  <footer>
+    ต้นฉบับและประวัติการแก้ไข: <a href="https://github.com/punpiti/academic-lifetime-cashflow-prompt">github.com/punpiti/academic-lifetime-cashflow-prompt</a> ·
+    แจ้งปัญหาหรือข้อเสนอ: <a href="https://github.com/punpiti/academic-lifetime-cashflow-prompt/issues">issues</a> (อย่าส่งตัวเลขการเงินของคุณ) ·
+    สัญญาอนุญาต CC BY 4.0
+  </footer>
+</main>
+<script>
+const SRC = { short: 'prompt/short.md', full: 'prompt/full.md' };
+const text = {};
+function promptPart(md) {
+  // คัดลอกเฉพาะส่วน prompt (หลังเส้นคั่น --- แรก) เพื่อไม่ให้คำแนะนำวิธีใช้ติดไปด้วย
+  const i = md.indexOf('\n---\n');
+  let body = i >= 0 ? md.slice(i + 5) : md;
+  const j = body.indexOf('\n---\n');   // ตัดภาคผนวกแบบฟอร์มตัวอย่าง (ตัวเลขสมมติ) ออก เพื่อไม่ให้ AI เข้าใจว่าเป็นข้อมูลของผู้ใช้
+  if (j >= 0) body = body.slice(0, j);
+  return body.trim();
+}
+Object.entries(SRC).forEach(([k, url]) => {
+  fetch(url).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(md => {
+    text[k] = promptPart(md);
+    document.getElementById('txt-' + k).textContent = text[k];
+  }).catch(() => {
+    document.getElementById('txt-' + k).textContent = 'โหลดไม่สำเร็จ เปิดไฟล์ ' + url + ' ใน GitHub แทน';
+  });
+});
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const k = b.dataset.copy, st = document.getElementById('st-' + k);
+  try { await navigator.clipboard.writeText(text[k] || ''); st.textContent = 'คัดลอกแล้ว นำไปวางในแชต AI ได้เลย'; }
+  catch (e) {
+    const sel = window.getSelection(), r = document.createRange();
+    r.selectNodeContents(document.getElementById('txt-' + k)); sel.removeAllRanges(); sel.addRange(r);
+    st.textContent = 'เลือกข้อความให้แล้ว กดคัดลอกจากเมนูของเครื่อง';
+  }
+}));
+</script>
+</body>
+</html>
