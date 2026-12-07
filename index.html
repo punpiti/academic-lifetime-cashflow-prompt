@@ -54,20 +54,20 @@ footer { margin-top: 36px; font-size: 14px; color: var(--sub); border-top: 1px s
     <p class="note">วางใน ChatGPT หรือ Claude แล้วตอบคำถามในแชต</p>
     <p class="note" id="shared-in-copy" hidden>ข้อความที่คัดลอกจะแนบข้อมูลร่วมที่กรอกไว้ด้วย</p>
     <div class="status copy-status" id="st-copy-short" role="status"></div>
-    <textarea class="copy-output" id="copy-output-short" rows="5" aria-label="พรอมป์ฉบับย่อสำหรับคัดลอก" readonly hidden></textarea>
+    <textarea class="copy-output" id="copy-output-short" rows="5" aria-label="พรอมป์เริ่มวางแผนสำหรับคัดลอก" readonly hidden></textarea>
   </div>
 
   <details class="customize">
-  <summary>ฉบับเต็มและการปรับแต่ง</summary>
+  <summary>วิเคราะห์ละเอียดและปรับแต่ง</summary>
   <div class="card">
-    <p class="note">ฉบับเต็มถามละเอียดขึ้นและทดสอบความเสี่ยงหลายแบบ</p>
-    <button class="ghost" type="button" data-copy="full" disabled>คัดลอกฉบับเต็ม</button>
+    <p class="note">ถามข้อมูลเพิ่ม เช่น รายจ่ายงานวิชาการ และทดสอบหลายสถานการณ์ เช่น เงินเฟ้อสูงหรือตลาดตกช่วงเกษียณ</p>
+    <button class="ghost" type="button" data-copy="full" disabled>คัดลอกพรอมป์วิเคราะห์ละเอียด</button>
     <div class="status copy-status" id="st-copy-full" role="status"></div>
-    <textarea class="copy-output" id="copy-output-full" rows="5" aria-label="พรอมป์ฉบับเต็มสำหรับคัดลอก" readonly hidden></textarea>
+    <textarea class="copy-output" id="copy-output-full" rows="5" aria-label="พรอมป์วิเคราะห์ละเอียดสำหรับคัดลอก" readonly hidden></textarea>
   </div>
   <section class="card" aria-labelledby="h-shared">
-    <div class="bar"><h2 id="h-shared" style="margin:0">ข้อมูลที่ใช้ร่วมกันทั้งสองฉบับ</h2></div>
-    <p id="help-shared" class="note">กรอกข้อมูลหรือเงื่อนไขเพิ่มเติม เช่น อายุ รายได้ และเป้าหมายเกษียณ ข้อความนี้จะต่อท้ายฉบับที่คุณคัดลอก เว้นว่างได้</p>
+    <div class="bar"><h2 id="h-shared" style="margin:0">ข้อมูลที่ใช้กับพรอมป์ทั้งสองแบบ</h2></div>
+    <p id="help-shared" class="note">กรอกข้อมูลหรือเงื่อนไขเพิ่มเติม เช่น อายุ รายได้ และเป้าหมายเกษียณ ข้อความนี้จะต่อท้ายพรอมป์ที่คุณคัดลอก เว้นว่างได้</p>
     <p class="note">เมื่อกดบันทึก ข้อความจะอยู่ในเบราว์เซอร์และโปรไฟล์ที่ใช้อยู่</p>
     <details class="example">
       <summary>ดูตัวอย่างและแบบฟอร์มสั้น ๆ</summary>
@@ -90,22 +90,22 @@ footer { margin-top: 36px; font-size: 14px; color: var(--sub); border-top: 1px s
   </section>
 
   <section class="card" aria-labelledby="h-short">
-    <div class="bar"><h2 id="h-short" style="margin:0">แก้พรอมป์ฉบับย่อ</h2></div>
+    <div class="bar"><h2 id="h-short" style="margin:0">แก้พรอมป์เริ่มวางแผน</h2></div>
     <textarea id="txt-short" rows="10" aria-labelledby="h-short" spellcheck="false" autocomplete="off" disabled>กำลังโหลด…</textarea>
     <div class="actions">
-      <button class="ghost" type="button" data-save="short" disabled>บันทึกฉบับย่อ</button>
-      <button class="ghost" type="button" data-reset="short" disabled>คืนฉบับย่อเป็นต้นฉบับ</button>
+      <button class="ghost" type="button" data-save="short" disabled>บันทึกพรอมป์เริ่มวางแผน</button>
+      <button class="ghost" type="button" data-reset="short" disabled>คืนพรอมป์เริ่มวางแผนเป็นต้นฉบับ</button>
     </div>
     <div class="status" id="st-short" role="status"></div>
   </section>
 
   <section class="card" aria-labelledby="h-full">
-    <div class="bar"><h2 id="h-full" style="margin:0">แก้พรอมป์ฉบับเต็ม</h2></div>
+    <div class="bar"><h2 id="h-full" style="margin:0">แก้พรอมป์วิเคราะห์ละเอียด</h2></div>
     <p class="note">ถามครบทุกหมวด รวมรายจ่ายงานวิชาการ และทดสอบความเสี่ยงละเอียด ถ้าอยากกรอกข้อมูลครั้งเดียว ใช้<a href="https://github.com/punpiti/academic-lifetime-cashflow-prompt/blob/main/prompt/full.md#ภาคผนวก-แบบฟอร์มกรอกครั้งเดียว-ไม่บังคับ">แบบฟอร์มในภาคผนวก</a> แล้ววางต่อท้าย prompt</p>
     <textarea id="txt-full" rows="10" aria-labelledby="h-full" spellcheck="false" autocomplete="off" disabled>กำลังโหลด…</textarea>
     <div class="actions">
-      <button class="ghost" type="button" data-save="full" disabled>บันทึกฉบับเต็ม</button>
-      <button class="ghost" type="button" data-reset="full" disabled>คืนฉบับเต็มเป็นต้นฉบับ</button>
+      <button class="ghost" type="button" data-save="full" disabled>บันทึกพรอมป์วิเคราะห์ละเอียด</button>
+      <button class="ghost" type="button" data-reset="full" disabled>คืนพรอมป์วิเคราะห์ละเอียดเป็นต้นฉบับ</button>
     </div>
     <div class="status" id="st-full" role="status"></div>
   </section>
