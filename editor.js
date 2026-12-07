@@ -1,5 +1,16 @@
-const storagePrefix = 'academic-lifetime-cashflow-prompt:editor:';
-const sources = { shared: null, short: 'prompt/short.md', full: 'prompt/full.md' };
+const storageKey = 'academic-lifetime-cashflow-prompt:editor:shared';
+const field = document.getElementById('txt-shared');
+const sharedStatus = document.getElementById('st-shared');
+const sharedNotice = document.getElementById('shared-in-copy');
+const saveButton = document.getElementById('save-shared');
+const clearButton = document.getElementById('clear-shared');
+const templateButton = document.getElementById('insert-template');
+const copyOptions = ['short', 'full'].map(name => ({
+  source: 'prompt/' + name + '.md',
+  button: document.querySelector('[data-copy="' + name + '"]'),
+  status: document.getElementById('st-copy-' + name),
+  output: document.getElementById('copy-output-' + name),
+}));
 
 function promptPart(markdown) {
   const sections = markdown.split(/\r?\n---\r?\n/);
@@ -12,138 +23,98 @@ function showStatus(element, message, isError = false) {
   element.toggleAttribute('data-error', isError);
 }
 
-const sharedNotice = document.getElementById('shared-in-copy');
-
-const editors = Object.fromEntries(Object.keys(sources).map(name => [name, {
-  field: document.getElementById('txt-' + name),
-  status: document.getElementById('st-' + name),
-  save: document.querySelector('[data-save="' + name + '"]'),
-  reset: document.querySelector('[data-reset="' + name + '"]'),
-  copy: document.querySelector('[data-copy="' + name + '"]'),
-  copyStatus: document.getElementById('st-copy-' + name),
-  copyOutput: document.getElementById('copy-output-' + name),
-  storageKey: storagePrefix + name,
-  original: null,
-  showStatus(message, isError) {
-    showStatus(this.status, message, isError);
-  },
-}]));
-
-function clearCopyFeedback(editor) {
-  editor.copyOutput.hidden = true;
-  editor.copyOutput.value = '';
-  showStatus(editor.copyStatus, '');
+function clearCopyFeedback({ status, output }) {
+  output.hidden = true;
+  output.textContent = '';
+  showStatus(status, '');
 }
 
-function updateSharedNotice() {
-  sharedNotice.hidden = !editors.shared.field.value.trim();
+function onEdit(message = 'มีการแก้ไขที่ยังไม่ได้บันทึก') {
+  sharedNotice.hidden = !field.value.trim();
+  copyOptions.forEach(clearCopyFeedback);
+  showStatus(sharedStatus, message);
 }
 
-function onEdit(editor) {
-  editor.showStatus('มีการแก้ไขที่ยังไม่ได้บันทึก');
-  updateSharedNotice();
-  clearCopyFeedback(editors.short);
-  clearCopyFeedback(editors.full);
-}
-
-async function copyPrompt(editor) {
-  clearCopyFeedback(editor);
-  const { copyStatus, copyOutput } = editor;
-  const body = editor.field.value;
-  if (!body.trim()) {
-    showStatus(copyStatus, editor.original
-      ? 'กรุณาใส่ข้อความพรอมป์หรือคืนเป็นต้นฉบับก่อนคัดลอก'
-      : 'โหลดพรอมป์ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง', true);
-    return;
-  }
-  const shared = editors.shared.field.value.trim();
+async function copyPrompt(option, body) {
+  copyOptions.forEach(clearCopyFeedback);
+  const { status, output } = option;
+  const shared = field.value.trim();
   const text = shared
-    ? body.trimEnd() + '\n\n## ข้อมูลและเงื่อนไขที่ให้ไว้ล่วงหน้า\n\n' +
+    ? body + '\n\n## ข้อมูลและเงื่อนไขที่ให้ไว้ล่วงหน้า\n\n' +
       'ใช้ข้อมูลด้านล่างในการวิเคราะห์ และถามเฉพาะส่วนที่ยังขาดหรือต้องยืนยัน\n\n' + shared
     : body;
+
   try {
     await navigator.clipboard.writeText(text);
-    showStatus(copyStatus, 'คัดลอกแล้ว นำไปวางในแชต AI ได้เลย');
+    showStatus(status, 'คัดลอกแล้ว นำไปวางในแชต AI ได้เลย');
   } catch {
-    copyOutput.value = text;
-    copyOutput.hidden = false;
-    copyOutput.focus();
-    copyOutput.select();
-    showStatus(copyStatus, 'เลือกข้อความให้แล้ว กดคัดลอกจากเมนูของเครื่อง');
+    output.textContent = text;
+    output.hidden = false;
+    output.focus();
+    const range = document.createRange();
+    range.selectNodeContents(output);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    showStatus(status, 'เลือกข้อความให้แล้ว กดคัดลอกจากเมนูของเครื่อง');
   }
 }
 
-async function initializeEditor(name, source) {
-  const editor = editors[name];
-  let saved = null;
+async function initializeCopy(option) {
   try {
-    saved = localStorage.getItem(editor.storageKey);
+    const response = await fetch(option.source);
+    if (!response.ok) throw new Error('Unable to load ' + option.source);
+    const body = promptPart(await response.text());
+    if (!body) throw new Error('Empty prompt in ' + option.source);
+    option.button.addEventListener('click', () => copyPrompt(option, body));
+    option.button.disabled = false;
   } catch {
-    editor.showStatus('เบราว์เซอร์ปิดการเข้าถึงพื้นที่บันทึก', true);
+    showStatus(option.status, 'โหลดพรอมป์ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง', true);
   }
-
-  try {
-    if (source) {
-      const response = await fetch(source);
-      if (!response.ok) throw new Error('Unable to load ' + source);
-      editor.original = promptPart(await response.text());
-    } else {
-      editor.original = '';
-    }
-  } catch {
-    editor.showStatus('โหลดต้นฉบับไม่สำเร็จ ลองรีเฟรชหน้าเพื่อโหลดอีกครั้ง', true);
-  }
-
-  editor.field.value = saved ?? editor.original ?? '';
-  editor.field.disabled = false;
-  editor.save.disabled = false;
-  editor.reset.disabled = editor.original === null;
-  if (editor.copy) {
-    editor.copy.disabled = false;
-    editor.copy.addEventListener('click', () => copyPrompt(editor));
-  }
-
-  editor.field.addEventListener('input', () => onEdit(editor));
-  editor.save.addEventListener('click', () => {
-    try {
-      if (editor.field.value === editor.original) {
-        localStorage.removeItem(editor.storageKey);
-      } else {
-        localStorage.setItem(editor.storageKey, editor.field.value);
-      }
-      editor.showStatus('บันทึกในเบราว์เซอร์นี้แล้ว');
-    } catch {
-      editor.showStatus('บันทึกในเบราว์เซอร์ไม่สำเร็จ ยังสามารถคัดลอกข้อความได้', true);
-    }
-  });
-  editor.reset.addEventListener('click', () => {
-    const question = source
-      ? 'คืนพรอมป์ฉบับนี้เป็นต้นฉบับและลบข้อความที่บันทึกไว้หรือไม่'
-      : 'ล้างข้อมูลร่วมและลบข้อมูลที่บันทึกไว้หรือไม่';
-    if (!window.confirm(question)) return;
-    try {
-      localStorage.removeItem(editor.storageKey);
-    } catch {
-      editor.showStatus('ลบข้อความที่บันทึกในเบราว์เซอร์ไม่สำเร็จ', true);
-      return;
-    }
-    editor.field.value = editor.original;
-    onEdit(editor);
-    editor.showStatus(source ? 'คืนเป็นต้นฉบับแล้ว' : 'ล้างข้อมูลร่วมแล้ว');
-  });
 }
 
-Object.entries(sources).forEach(([name, source]) => initializeEditor(name, source));
-updateSharedNotice();
-
-const templateButton = document.getElementById('insert-template');
+try {
+  field.value = localStorage.getItem(storageKey) ?? '';
+} catch {
+  showStatus(sharedStatus, 'เบราว์เซอร์ปิดการเข้าถึงพื้นที่บันทึก', true);
+}
+sharedNotice.hidden = !field.value.trim();
+field.disabled = false;
+saveButton.disabled = false;
+clearButton.disabled = false;
 templateButton.disabled = false;
+copyOptions.forEach(initializeCopy);
+
+field.addEventListener('input', () => onEdit());
+saveButton.addEventListener('click', () => {
+  try {
+    if (field.value) {
+      localStorage.setItem(storageKey, field.value);
+    } else {
+      localStorage.removeItem(storageKey);
+    }
+    showStatus(sharedStatus, 'บันทึกในเบราว์เซอร์นี้แล้ว');
+  } catch {
+    showStatus(sharedStatus, 'บันทึกในเบราว์เซอร์ไม่สำเร็จ ยังสามารถคัดลอกข้อความได้', true);
+  }
+});
+clearButton.addEventListener('click', () => {
+  if (!window.confirm('ล้างข้อมูลเชิงลึกและลบข้อมูลที่บันทึกไว้หรือไม่')) return;
+  try {
+    localStorage.removeItem(storageKey);
+  } catch {
+    showStatus(sharedStatus, 'ลบข้อมูลที่บันทึกในเบราว์เซอร์ไม่สำเร็จ', true);
+    return;
+  }
+  field.value = '';
+  onEdit('ล้างข้อมูลแล้ว');
+});
+
 templateButton.addEventListener('click', () => {
-  const editor = editors.shared;
   const template = document.getElementById('template-shared').textContent;
-  const prefix = editor.field.value ? editor.field.value + '\n\n' : '';
-  editor.field.value = prefix + template;
-  editor.field.focus();
-  editor.field.setSelectionRange(prefix.length, prefix.length);
-  onEdit(editor);
+  const prefix = field.value ? field.value + '\n\n' : '';
+  field.value = prefix + template;
+  field.focus();
+  field.setSelectionRange(prefix.length, prefix.length);
+  onEdit();
 });
