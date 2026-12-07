@@ -58,17 +58,17 @@ footer { margin-top: 36px; font-size: 14px; color: var(--sub); border-top: 1px s
   </div>
 
   <details class="customize">
-  <summary>วิเคราะห์ละเอียดและปรับแต่ง</summary>
+  <summary>วิเคราะห์เชิงลึกและปรับแต่ง</summary>
   <div class="card">
     <p class="note">ถามข้อมูลเพิ่ม เช่น รายจ่ายงานวิชาการ และทดสอบหลายสถานการณ์ เช่น เงินเฟ้อสูงหรือตลาดตกช่วงเกษียณ</p>
-    <button class="ghost" type="button" data-copy="full" disabled>คัดลอกพรอมป์วิเคราะห์ละเอียด</button>
+    <button class="ghost" type="button" data-copy="full" disabled>คัดลอกพรอมป์วิเคราะห์เชิงลึก</button>
     <div class="status copy-status" id="st-copy-full" role="status"></div>
-    <textarea class="copy-output" id="copy-output-full" rows="5" aria-label="พรอมป์วิเคราะห์ละเอียดสำหรับคัดลอก" readonly hidden></textarea>
+    <textarea class="copy-output" id="copy-output-full" rows="5" aria-label="พรอมป์วิเคราะห์เชิงลึกสำหรับคัดลอก" readonly hidden></textarea>
   </div>
   <section class="card" aria-labelledby="h-shared">
-    <div class="bar"><h2 id="h-shared" style="margin:0">ข้อมูลที่ใช้กับพรอมป์ทั้งสองแบบ</h2></div>
-    <p id="help-shared" class="note">กรอกข้อมูลหรือเงื่อนไขเพิ่มเติม เช่น อายุ รายได้ และเป้าหมายเกษียณ ข้อความนี้จะต่อท้ายพรอมป์ที่คุณคัดลอก เว้นว่างได้</p>
-    <p class="note">เมื่อกดบันทึก ข้อความจะอยู่ในเบราว์เซอร์และโปรไฟล์ที่ใช้อยู่</p>
+    <div class="bar"><h2 id="h-shared" style="margin:0">ข้อมูลเชิงลึกของคุณ</h2></div>
+    <p id="help-shared" class="note">กรอกข้อมูลหรือเงื่อนไขเพิ่มเติม เช่น อายุ รายได้ และเป้าหมายเกษียณ ข้อมูลนี้จะแนบไปด้วยเมื่อคัดลอกพรอมป์แบบใดก็ได้ เว้นว่างได้</p>
+    <p class="note" id="privacy-shared">เราไม่ได้เก็บข้อมูลส่วนตัวที่คุณกรอก เมื่อกดบันทึก ข้อความจะเก็บไว้ในเบราว์เซอร์นี้</p>
     <details class="example">
       <summary>ดูตัวอย่างและแบบฟอร์มสั้น ๆ</summary>
       <p>ตัวอย่างสมมติ อายุ 48 ปี ตั้งใจเกษียณอายุ 60 ปี เงินเดือนสุทธิประมาณ 55,000 บาท/เดือน รายจ่าย 30,000–35,000 บาท/เดือน และอยากรู้ว่าเกษียณเร็วขึ้น 2 ปีได้ไหม</p>
@@ -81,7 +81,7 @@ footer { margin-top: 36px; font-size: 14px; color: var(--sub); border-top: 1px s
 รายจ่ายก้อนใหญ่ที่คาดไว้ และเรื่องที่อยากให้ AI ช่วยตอบ:</pre>
       <button id="insert-template" class="ghost" type="button" aria-controls="txt-shared" disabled>เพิ่มแบบฟอร์มเปล่าลงในช่อง</button>
     </details>
-    <textarea id="txt-shared" rows="5" aria-labelledby="h-shared" aria-describedby="help-shared" spellcheck="false" autocomplete="off" disabled></textarea>
+    <textarea id="txt-shared" rows="5" aria-labelledby="h-shared" aria-describedby="help-shared privacy-shared privacy-ai" spellcheck="false" autocomplete="off" disabled></textarea>
     <div class="actions">
       <button class="ghost" type="button" data-save="shared" disabled>บันทึกข้อมูลร่วม</button>
       <button class="ghost" type="button" data-reset="shared" disabled>ล้างข้อมูลร่วม</button>
@@ -100,19 +100,19 @@ footer { margin-top: 36px; font-size: 14px; color: var(--sub); border-top: 1px s
   </section>
 
   <section class="card" aria-labelledby="h-full">
-    <div class="bar"><h2 id="h-full" style="margin:0">แก้พรอมป์วิเคราะห์ละเอียด</h2></div>
+    <div class="bar"><h2 id="h-full" style="margin:0">แก้พรอมป์วิเคราะห์เชิงลึก</h2></div>
     <p class="note">ถามครบทุกหมวด รวมรายจ่ายงานวิชาการ และทดสอบความเสี่ยงละเอียด ถ้าอยากกรอกข้อมูลครั้งเดียว ใช้<a href="https://github.com/punpiti/academic-lifetime-cashflow-prompt/blob/main/prompt/full.md#ภาคผนวก-แบบฟอร์มกรอกครั้งเดียว-ไม่บังคับ">แบบฟอร์มในภาคผนวก</a> แล้ววางต่อท้าย prompt</p>
     <textarea id="txt-full" rows="10" aria-labelledby="h-full" spellcheck="false" autocomplete="off" disabled>กำลังโหลด…</textarea>
     <div class="actions">
-      <button class="ghost" type="button" data-save="full" disabled>บันทึกพรอมป์วิเคราะห์ละเอียด</button>
-      <button class="ghost" type="button" data-reset="full" disabled>คืนพรอมป์วิเคราะห์ละเอียดเป็นต้นฉบับ</button>
+      <button class="ghost" type="button" data-save="full" disabled>บันทึกพรอมป์วิเคราะห์เชิงลึก</button>
+      <button class="ghost" type="button" data-reset="full" disabled>คืนพรอมป์วิเคราะห์เชิงลึกเป็นต้นฉบับ</button>
     </div>
     <div class="status" id="st-full" role="status"></div>
   </section>
-  <p class="note">เพื่อให้ AI คำนวณได้ครบ ใช้โมเดลที่รันโค้ดได้และเปิดโหมดคิดละเอียดถ้ามี ตรวจนโยบายข้อมูลก่อนใส่ตัวเลขจริง ผลเป็นการประมาณการ และควรยืนยันสิทธิบำนาญ ภาษี และประกันสังคมกับหน่วยงานของคุณ</p>
+  <p class="note">เพื่อให้ AI คำนวณได้ครบ ใช้โมเดลที่รันโค้ดได้และเปิดโหมดคิดละเอียดถ้ามี ผลเป็นการประมาณการ และควรยืนยันสิทธิบำนาญ ภาษี และประกันสังคมกับหน่วยงานของคุณ</p>
   </details>
 
-  <p class="note"><mark>อย่าใส่เลขบัญชี เลขบัตรประชาชน หรือชื่อจริงของคนในครอบครัว</mark></p>
+  <p class="note" id="privacy-ai">เมื่อส่งพรอมป์ในแชต ข้อมูลส่วนตัวที่แนบไปอาจถูกเก็บหรือประมวลผลตามนโยบายของบริการ AI ที่คุณใช้ ใช้ชื่อสมมติหรือตัวเลขโดยประมาณได้</p>
 
   <footer>
     <div>© 2026 <span lang="en">Punpiti Piamsa-nga</span> · <a href="https://creativecommons.org/licenses/by/4.0/deed.th">สัญญาอนุญาต CC BY 4.0</a></div>
