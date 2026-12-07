@@ -126,3 +126,15 @@ async function initializeEditor(name, source) {
 }
 
 Object.entries(sources).forEach(([name, source]) => initializeEditor(name, source));
+
+const templateButton = document.getElementById('insert-template');
+templateButton.disabled = false;
+templateButton.addEventListener('click', () => {
+  const editor = editors.shared;
+  const template = document.getElementById('template-shared').textContent;
+  const prefix = editor.field.value ? editor.field.value + '\n\n' : '';
+  editor.field.value = prefix + template;
+  editor.field.focus();
+  editor.field.setSelectionRange(prefix.length, prefix.length);
+  onEdit(editor);
+});

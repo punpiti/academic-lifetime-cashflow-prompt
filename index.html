@@ -36,6 +36,10 @@ textarea { display: block; width: 100%; resize: vertical; background: var(--soft
 textarea[hidden] { display: none; }
 .copy-output { margin-top: 10px; }
 .note { font-size: 15px; color: var(--sub); }
+.example { margin: 0 0 12px; font-size: 15px; }
+.example summary { color: var(--accent); cursor: pointer; }
+.example p { margin-top: 8px; }
+.example pre { margin: 8px 0; padding: 10px 14px; border-radius: 10px; background: var(--soft); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 a { color: var(--accent); }
 footer { margin-top: 36px; font-size: 14px; color: var(--sub); border-top: 1px solid var(--line); padding-top: 14px; }
 </style>
@@ -57,6 +61,18 @@ footer { margin-top: 36px; font-size: 14px; color: var(--sub); border-top: 1px s
     <div class="bar"><h2 id="h-shared" style="margin:0">ข้อมูลที่ใช้ร่วมกันทั้งสองฉบับ</h2></div>
     <p id="help-shared" class="note">กรอกข้อมูลหรือเงื่อนไขเพิ่มเติม เช่น อายุ รายได้ และเป้าหมายเกษียณ ข้อความนี้จะต่อท้ายฉบับที่คุณคัดลอก เว้นว่างได้</p>
     <p class="note">เมื่อกดบันทึก ข้อความจะอยู่ในเบราว์เซอร์และโปรไฟล์ที่ใช้อยู่</p>
+    <details class="example">
+      <summary>ดูตัวอย่างและแบบฟอร์มสั้น ๆ</summary>
+      <p>ตัวอย่างสมมติ อายุ 48 ปี ตั้งใจเกษียณอายุ 60 ปี เงินเดือนสุทธิประมาณ 55,000 บาท/เดือน รายจ่าย 30,000–35,000 บาท/เดือน และอยากรู้ว่าเกษียณเร็วขึ้น 2 ปีได้ไหม</p>
+      <p class="note">กรอกเฉพาะที่รู้ ใช้ตัวเลขประมาณหรือช่วงได้ ข้อไหนไม่รู้ให้เขียนว่า “ไม่รู้” หรือลบบรรทัดนั้น</p>
+      <pre id="template-shared">อายุปัจจุบัน อายุเกษียณที่ตั้งใจ และระบบจ้างงาน:
+รายได้สุทธิและรายจ่ายประจำต่อเดือน:
+เงินออมและเงินลงทุนที่มีตอนนี้:
+หนี้คงเหลือและยอดผ่อนต่อเดือน:
+บำนาญหรือเงินก้อนที่คาดว่าจะได้ตอนเกษียณ:
+รายจ่ายก้อนใหญ่ที่คาดไว้ และเรื่องที่อยากให้ AI ช่วยตอบ:</pre>
+      <button id="insert-template" class="ghost" type="button" aria-controls="txt-shared" disabled>เพิ่มแบบฟอร์มเปล่าลงในช่อง</button>
+    </details>
     <textarea id="txt-shared" rows="5" aria-labelledby="h-shared" aria-describedby="help-shared" spellcheck="false" autocomplete="off" disabled></textarea>
     <div class="actions">
       <button class="ghost" type="button" data-save="shared" disabled>บันทึกข้อมูลร่วม</button>
@@ -98,6 +114,6 @@ footer { margin-top: 36px; font-size: 14px; color: var(--sub); border-top: 1px s
     แจ้งปัญหาหรือข้อเสนอ: <a href="https://github.com/punpiti/academic-lifetime-cashflow-prompt/issues">issues</a> (อย่าส่งตัวเลขการเงินของคุณ)
   </footer>
 </main>
-<script src="editor.js" defer></script>
+<script src="editor.js?v=2" defer></script>
 </body>
 </html>
