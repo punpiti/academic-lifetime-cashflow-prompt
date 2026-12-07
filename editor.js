@@ -7,10 +7,14 @@ function promptPart(markdown) {
   return (sections[1] ?? sections[0]).trim();
 }
 
-function showStatus(message, isError = false) {
-  this.status.textContent = message;
-  this.status.toggleAttribute('data-error', isError);
+function showStatus(element, message, isError = false) {
+  element.textContent = message;
+  element.toggleAttribute('data-error', isError);
 }
+
+const copyStatus = document.getElementById('st-copy');
+const copyOutput = document.getElementById('copy-output');
+const sharedNotice = document.getElementById('shared-in-copy');
 
 const editors = Object.fromEntries(Object.keys(sources).map(name => [name, {
   field: document.getElementById('txt-' + name),
@@ -18,33 +22,36 @@ const editors = Object.fromEntries(Object.keys(sources).map(name => [name, {
   save: document.querySelector('[data-save="' + name + '"]'),
   reset: document.querySelector('[data-reset="' + name + '"]'),
   copy: document.querySelector('[data-copy="' + name + '"]'),
-  output: document.getElementById('copy-' + name),
   storageKey: storagePrefix + name,
   original: null,
-  showStatus,
+  showStatus(message, isError) {
+    showStatus(this.status, message, isError);
+  },
 }]));
 
-function clearCopyOutput(editor) {
-  if (editor.output) {
-    editor.output.hidden = true;
-    editor.output.value = '';
-  }
+function clearCopyFeedback() {
+  copyOutput.hidden = true;
+  copyOutput.value = '';
+  showStatus(copyStatus, '');
+}
+
+function updateSharedNotice() {
+  sharedNotice.hidden = !editors.shared.field.value.trim();
 }
 
 function onEdit(editor) {
   editor.showStatus('มีการแก้ไขที่ยังไม่ได้บันทึก');
-  if (editor === editors.shared) {
-    clearCopyOutput(editors.short);
-    clearCopyOutput(editors.full);
-  } else {
-    clearCopyOutput(editor);
-  }
+  updateSharedNotice();
+  clearCopyFeedback();
 }
 
 async function copyPrompt(editor) {
+  clearCopyFeedback();
   const body = editor.field.value;
   if (!body.trim()) {
-    editor.showStatus('กรุณาใส่ข้อความพรอมป์ก่อนคัดลอก', true);
+    showStatus(copyStatus, editor.original
+      ? 'กรุณาใส่ข้อความพรอมป์หรือคืนเป็นต้นฉบับก่อนคัดลอก'
+      : 'โหลดพรอมป์ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง', true);
     return;
   }
   const shared = editors.shared.field.value.trim();
@@ -52,16 +59,15 @@ async function copyPrompt(editor) {
     ? body.trimEnd() + '\n\n## ข้อมูลและเงื่อนไขที่ให้ไว้ล่วงหน้า\n\n' +
       'ใช้ข้อมูลด้านล่างในการวิเคราะห์ และถามเฉพาะส่วนที่ยังขาดหรือต้องยืนยัน\n\n' + shared
     : body;
-  clearCopyOutput(editor);
   try {
     await navigator.clipboard.writeText(text);
-    editor.showStatus('คัดลอกแล้ว นำไปวางในแชต AI ได้เลย');
+    showStatus(copyStatus, 'คัดลอกแล้ว นำไปวางในแชต AI ได้เลย');
   } catch {
-    editor.output.value = text;
-    editor.output.hidden = false;
-    editor.output.focus();
-    editor.output.select();
-    editor.showStatus('เลือกข้อความให้แล้ว กดคัดลอกจากเมนูของเครื่อง');
+    copyOutput.value = text;
+    copyOutput.hidden = false;
+    copyOutput.focus();
+    copyOutput.select();
+    showStatus(copyStatus, 'เลือกข้อความให้แล้ว กดคัดลอกจากเมนูของเครื่อง');
   }
 }
 
@@ -126,6 +132,7 @@ async function initializeEditor(name, source) {
 }
 
 Object.entries(sources).forEach(([name, source]) => initializeEditor(name, source));
+updateSharedNotice();
 
 const templateButton = document.getElementById('insert-template');
 templateButton.disabled = false;
