@@ -12,8 +12,6 @@ function showStatus(element, message, isError = false) {
   element.toggleAttribute('data-error', isError);
 }
 
-const copyStatus = document.getElementById('st-copy');
-const copyOutput = document.getElementById('copy-output');
 const sharedNotice = document.getElementById('shared-in-copy');
 
 const editors = Object.fromEntries(Object.keys(sources).map(name => [name, {
@@ -22,6 +20,8 @@ const editors = Object.fromEntries(Object.keys(sources).map(name => [name, {
   save: document.querySelector('[data-save="' + name + '"]'),
   reset: document.querySelector('[data-reset="' + name + '"]'),
   copy: document.querySelector('[data-copy="' + name + '"]'),
+  copyStatus: document.getElementById('st-copy-' + name),
+  copyOutput: document.getElementById('copy-output-' + name),
   storageKey: storagePrefix + name,
   original: null,
   showStatus(message, isError) {
@@ -29,10 +29,10 @@ const editors = Object.fromEntries(Object.keys(sources).map(name => [name, {
   },
 }]));
 
-function clearCopyFeedback() {
-  copyOutput.hidden = true;
-  copyOutput.value = '';
-  showStatus(copyStatus, '');
+function clearCopyFeedback(editor) {
+  editor.copyOutput.hidden = true;
+  editor.copyOutput.value = '';
+  showStatus(editor.copyStatus, '');
 }
 
 function updateSharedNotice() {
@@ -42,11 +42,13 @@ function updateSharedNotice() {
 function onEdit(editor) {
   editor.showStatus('มีการแก้ไขที่ยังไม่ได้บันทึก');
   updateSharedNotice();
-  clearCopyFeedback();
+  clearCopyFeedback(editors.short);
+  clearCopyFeedback(editors.full);
 }
 
 async function copyPrompt(editor) {
-  clearCopyFeedback();
+  clearCopyFeedback(editor);
+  const { copyStatus, copyOutput } = editor;
   const body = editor.field.value;
   if (!body.trim()) {
     showStatus(copyStatus, editor.original
